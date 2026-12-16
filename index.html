@@ -32,6 +32,18 @@
     #appHeader {
       padding-top: env(safe-area-inset-top);
     }
+    
+    #sidebarScroll {
+      -webkit-overflow-scrolling: touch;
+      padding-top: calc(0.875rem + env(safe-area-inset-top));
+      padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 1024px) {
+      #sidebarScroll {
+        padding-top: 0.875rem;
+        padding-bottom: 1.5rem;
+      }
+    }
 
        @font-face {
       font-family: 'MonasteryTitle';
@@ -761,9 +773,9 @@
     <div id="mobileBackdrop" class="fixed inset-0 z-30 bg-black/40 backdrop-blur-[1px] hidden lg:hidden"></div>
 
     <aside id="sidebar"
-           class="fixed lg:static top-12 lg:top-auto left-0 z-40 lg:z-20 h-[calc(100vh-3rem)] lg:h-auto lg:self-stretch w-80 max-w-[88vw] border-r flex flex-col transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0"
+           class="fixed lg:static inset-y-0 lg:inset-y-auto left-0 z-50 lg:z-20 h-[100dvh] lg:h-auto lg:self-stretch w-80 max-w-[88vw] border-r flex flex-col transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0"
            style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-      <div class="flex-1 overflow-y-auto lg:overflow-visible p-3.5 space-y-4">
+      <div id="sidebarScroll" class="flex-1 min-h-0 overflow-y-auto lg:overflow-visible overscroll-contain p-3.5 space-y-4">
 
         <!-- 1. Today's Date & Liturgical Context -->
         <section class="space-y-2.5">
