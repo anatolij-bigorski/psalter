@@ -694,6 +694,45 @@
     .typikon-sign-trigger { display: inline-flex; align-items: center; justify-content: center; border-radius: 0.35rem; padding: 1px; cursor: pointer; transition: background-color 0.15s ease; }
     .typikon-sign-trigger:hover { background-color: var(--rubric-soft); }
     .horo-weekday-insert { color: var(--ink-primary); background-color: var(--rubric-soft); padding: 0 0.22em; border-radius: 0.25em; }
+  
+    /* Universal DD/MM/YYYY date pill with native picker overlay */
+    .date-picker-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      padding: 0.25rem 0.55rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .date-picker-wrap:hover {
+      background-color: var(--bg-hover);
+    }
+    .date-picker-wrap:focus-within {
+      border-color: var(--rubric-border);
+    }
+    .date-picker-native {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      font-size: 16px !important; /* prevents iOS Safari auto-zoom on tap */
+    }
+    .date-picker-native::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -791,9 +830,10 @@
                 <div id="formattedDateLabel" class="text-xs font-semibold truncate">Денес</div>
                 <div id="julianDateSub" class="text-[10px] truncate" style="color: var(--ink-muted);"></div>
               </div>
-              <input id="datePicker" type="date" aria-label="Избери датум"
-                     class="text-[11px] px-2 py-1 rounded-lg border bg-transparent shrink-0"
-                     style="border-color: var(--border-subtle); color: var(--ink-primary);" />
+              <label class="date-picker-wrap shrink-0" aria-label="Избери датум">
+                <span id="datePickerDisplay" class="text-[11px] tabular-nums-off select-none" style="color: var(--ink-primary);">17/12/2026</span>
+                <input id="datePicker" type="date" aria-label="Избери датум" class="date-picker-native" />
+              </label>
             </div>
             <div id="todayReadingsContainer" class="space-y-2"></div>
           </div>
@@ -1427,7 +1467,8 @@
       horoAppendicesToggle: $('horoAppendicesToggle'), horoAppendicesChevron: $('horoAppendicesChevron'), horoAppendicesCount: $('horoAppendicesCount'), horoAppendicesNavContainer: $('horoAppendicesNavContainer'),
       horoMenologionToggle: $('horoMenologionToggle'), horoMenologionChevron: $('horoMenologionChevron'), horoMenologionCount: $('horoMenologionCount'), horoMenologionNavContainer: $('horoMenologionNavContainer'),
       showInterHoursToggle: $('showInterHoursToggle'),
-      datePicker: $('datePicker'), formattedDateLabel: $('formattedDateLabel'), julianDateSub: $('julianDateSub'), detectedPeriodBadge: $('detectedPeriodBadge'), todayReadingsContainer: $('todayReadingsContainer'),
+      datePicker: $('datePicker'),
+      datePickerDisplay: $('datePickerDisplay'),
       psalterStructureHeading: $('psalterStructureHeading'), loadedCountBadge: $('loadedCountBadge'), psalterNavContainer: $('psalterNavContainer'),
       communionSectionToggle: $('communionSectionToggle'), communionSectionChevron: $('communionSectionChevron'), communionCountBadge: $('communionCountBadge'), communionNavContainer: $('communionNavContainer'),
       polyeleosSidebarWrapper: $('polyeleosSidebarWrapper'), polyeleosSectionToggle: $('polyeleosSectionToggle'), polyeleosSectionChevron: $('polyeleosSectionChevron'), polyeleosCountBadge: $('polyeleosCountBadge'), polyeleosNavContainer: $('polyeleosNavContainer'),
@@ -1500,6 +1541,10 @@
 
     function formatDateInputValue(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatDisplayDate(d) {
+      return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
     }
 
     function formatStanzaHeaderHtml(rawTitle) {
@@ -4634,6 +4679,12 @@
       if (state.activeBook === 'psalter') renderView(state.currentView);
     });
 
+    el.datePicker?.addEventListener('click', () => {
+      if (window.matchMedia?.('(pointer: fine)').matches) {  
+        try { el.datePicker.showPicker?.(); } catch (_) {}
+      }
+    });
+    
     el.datePicker?.addEventListener('change', e => {
       const parts = (e.target.value || '').split('-').map(Number);
       if (parts.length !== 3) return;
