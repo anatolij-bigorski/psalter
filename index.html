@@ -1467,8 +1467,7 @@
       horoAppendicesToggle: $('horoAppendicesToggle'), horoAppendicesChevron: $('horoAppendicesChevron'), horoAppendicesCount: $('horoAppendicesCount'), horoAppendicesNavContainer: $('horoAppendicesNavContainer'),
       horoMenologionToggle: $('horoMenologionToggle'), horoMenologionChevron: $('horoMenologionChevron'), horoMenologionCount: $('horoMenologionCount'), horoMenologionNavContainer: $('horoMenologionNavContainer'),
       showInterHoursToggle: $('showInterHoursToggle'),
-      datePicker: $('datePicker'),
-      datePickerDisplay: $('datePickerDisplay'),
+      datePicker: $('datePicker'), datePickerDisplay: $('datePickerDisplay'), formattedDateLabel: $('formattedDateLabel'), julianDateSub: $('julianDateSub'), detectedPeriodBadge: $('detectedPeriodBadge'), todayReadingsContainer: $('todayReadingsContainer'),
       psalterStructureHeading: $('psalterStructureHeading'), loadedCountBadge: $('loadedCountBadge'), psalterNavContainer: $('psalterNavContainer'),
       communionSectionToggle: $('communionSectionToggle'), communionSectionChevron: $('communionSectionChevron'), communionCountBadge: $('communionCountBadge'), communionNavContainer: $('communionNavContainer'),
       polyeleosSidebarWrapper: $('polyeleosSidebarWrapper'), polyeleosSectionToggle: $('polyeleosSectionToggle'), polyeleosSectionChevron: $('polyeleosSectionChevron'), polyeleosCountBadge: $('polyeleosCountBadge'), polyeleosNavContainer: $('polyeleosNavContainer'),
@@ -2453,6 +2452,8 @@
       const ctx = getLiturgicalContext(d);
       const mkDays = ['недела', 'понеделник', 'вторник', 'среда', 'четврток', 'петок', 'сабота'];
       const mkMonths = ['јануари', 'февруари', 'март', 'април', 'мај', 'јуни', 'јули', 'август', 'септември', 'октомври', 'ноември', 'декември'];
+      
+      if (el.datePickerDisplay) el.datePickerDisplay.textContent = formatDisplayDate(d);
 
       if (state.calendar === 'julian') {
         if (el.formattedDateLabel) el.formattedDateLabel.textContent = `${mkDays[d.getDay()]}, ${ctx.julianDate.getDate()} ${mkMonths[ctx.julianDate.getMonth()]}`;
